@@ -3351,3 +3351,34 @@ p { margin-bottom: 1rem; }
     grid-template-columns: 1fr;
   }
 }
+
+/* --- Mobile horizontal-overflow fix (audited 2026-11-30) ---
+   .page-banner combined aspect-ratio:24/5 with min-height:200px; on narrow
+   screens the browser satisfied both by widening the box to 200*24/5 = 960px,
+   making every page scroll horizontally. Drop the ratio below 1024px and let
+   long email addresses wrap. Verified: scrollWidth 960 -> 390 (390px viewport).
+   A later .site-footer .footer-grid rule (higher specificity) also overrode
+   the intended 2-col / 1-col fallbacks, squeezing footer columns to 65px on
+   phones and pushing the address 6px off-screen. Re-assert them below with
+   matching specificity. */
+@media (max-width: 1024px) {
+  .page-banner {
+    aspect-ratio: auto;
+    min-height: 150px;
+  }
+
+  .site-footer .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-footer .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.email-protected {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
