@@ -3331,3 +3331,23 @@ p { margin-bottom: 1rem; }
     grid-template-columns: 1fr;
   }
 }
+
+/* --- Balanced detail layout: match hair-dryer.html image / spec ratio ---
+   On long-spec pages the auto-minimum 1fr track lets the square image grow with
+   the row height (up to 1683px) and squeezes the spec column down to ~281px.
+   Lock the column ratio to 1.63:1 (744px / 456px on desktop) and stop the
+   image from stretching with the row. Applied via the opt-in modifier class
+   only to the long-spec pages: shaver, hair-clipper, hair-clipper-set,
+   electric-precision-trimmer, epilator-and-grooming. The global
+   .product-detail-grid rule stays untouched for all other product pages. */
+.product-detail-grid--balanced {
+  grid-template-columns: minmax(0, 1.63fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .product-detail-grid--balanced {
+    grid-template-columns: 1fr;
+  }
+}
