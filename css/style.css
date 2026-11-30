@@ -818,16 +818,25 @@ p { margin-bottom: 1rem; }
   display: none;
 }
 
+/* Fixed-width image column: with auto-minimum 1fr tracks, the square image
+   grew with the grid row height (driven by long spec tables) and pushed the
+   spec column out of the viewport. minmax(0, ...) + align-items:start keeps
+   the image at a predictable size and gives specs all remaining width. */
 .product-detail-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
 }
 
 .product-detail-image {
   background: var(--color-gray-100);
   border-radius: var(--radius-lg);
   aspect-ratio: 1;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  align-self: start;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3329,5 +3338,24 @@ p { margin-bottom: 1rem; }
 
   .factory-stats {
     grid-template-columns: 1fr;
+  }
+}
+
+/* --- Page banner on narrow screens ---
+   aspect-ratio: 24/5 combined with min-height: 200px made the browser
+   expand the banner to 960px wide at 390px viewports, causing a
+   site-wide horizontal overflow. Drop the ratio below 768px. */
+@media (max-width: 768px) {
+  .page-banner {
+    aspect-ratio: auto;
+    min-height: 200px;
+  }
+
+  /* Long email / address strings must be allowed to wrap inside footer
+     flex rows, otherwise they widen the whole page on small screens. */
+  .footer-contact-list li > a,
+  .footer-contact-list li > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 }
