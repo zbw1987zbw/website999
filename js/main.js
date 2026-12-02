@@ -80,24 +80,63 @@ document.addEventListener('DOMContentLoaded', function() {
   const productTabs = document.querySelectorAll('.product-tab');
   const productPanels = document.querySelectorAll('.product-detail-panel');
 
+  function activateProductTab(tab) {
+    if (!tab) return;
+    const target = tab.getAttribute('data-tab') || tab.getAttribute('data-target');
+
+    // Update tabs (class and ARIA state together)
+    productTabs.forEach(function(t) {
+      t.classList.remove('active');
+      t.setAttribute('aria-selected', 'false');
+    });
+    tab.classList.add('active');
+    tab.setAttribute('aria-selected', 'true');
+
+    // Update panels - match by id with or without "panel-" prefix
+    productPanels.forEach(function(panel) {
+      panel.classList.remove('active');
+      const panelId = panel.getAttribute('id');
+      if (panelId === target || panelId === 'panel-' + target) {
+        panel.classList.add('active');
+      }
+    });
+  }
+
   productTabs.forEach(function(tab) {
     tab.addEventListener('click', function() {
-      const target = this.getAttribute('data-tab') || this.getAttribute('data-target');
-
-      // Update tabs
-      productTabs.forEach(function(t) { t.classList.remove('active'); });
-      this.classList.add('active');
-
-      // Update panels - match by id with or without "panel-" prefix
-      productPanels.forEach(function(panel) {
-        panel.classList.remove('active');
-        const panelId = panel.getAttribute('id');
-        if (panelId === target || panelId === 'panel-' + target) {
-          panel.classList.add('active');
-        }
-      });
+      activateProductTab(this);
     });
   });
+
+  // --- Deep links from Product JSON-LD (e.g. ...hair-dryer.html#IBD-6017) ---
+  // Each tab carries id="<SKU>" so the hash points at a visible element.
+  // Inactive panels are display:none, so also switch to the matching panel.
+  function tabFromHash() {
+    if (!location.hash || location.hash.length < 2) return null;
+    let key;
+    try { key = decodeURIComponent(location.hash.slice(1)); }
+    catch (e) { key = location.hash.slice(1); }
+    const byId = document.getElementById(key);
+    if (byId && byId.classList.contains('product-tab')) return byId;
+    const lower = key.toLowerCase();
+    let match = null;
+    productTabs.forEach(function(t) {
+      const dt = t.getAttribute('data-tab') || t.getAttribute('data-target') || '';
+      if (dt.toLowerCase() === lower) match = t;
+    });
+    return match;
+  }
+
+  function syncTabFromHash(scroll) {
+    const tab = tabFromHash();
+    if (!tab) return false;   // unrelated anchors keep their native behaviour
+    activateProductTab(tab);
+    if (scroll) tab.scrollIntoView({ block: 'start' });
+    return true;
+  }
+
+  syncTabFromHash(true);
+  window.addEventListener('hashchange', function() { syncTabFromHash(true); });
 
   // --- Product Filter ---
   const productSearch = document.querySelector('#product-search') || document.querySelector('#product-search-input');

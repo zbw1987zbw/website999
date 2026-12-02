@@ -12,6 +12,32 @@
     # Redirect www to non-www (or vice versa - choose one)
     RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
     RewriteRule ^(.*)$ https://%1/$1 [L,R=301]
+
+    # Legacy article.html?id=N -> standalone article pages (301 for SEO)
+    RewriteCond %{QUERY_STRING} ^id=1$
+    RewriteRule ^article\.html$ /news/titanium-plate-hair-straighteners-curlers.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} ^id=2$
+    RewriteRule ^article\.html$ /news/bldc-hair-dryer-technology-guide.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} ^id=3$
+    RewriteRule ^article\.html$ /news/hair-clipper-manufacturer-china.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} ^id=4$
+    RewriteRule ^article\.html$ /news/personal-care-appliance-market-trends-2025.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} ^id=5$
+    RewriteRule ^article\.html$ /news/oem-vs-odm-manufacturing.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} ^id=6$
+    RewriteRule ^article\.html$ /news/electric-shaver-waterproof-ratings-ipx.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} ^id=7$
+    RewriteRule ^article\.html$ /news/lithium-battery-safety-personal-care-appliances.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} ^id=8$
+    RewriteRule ^article\.html$ /news/negative-ion-technology-hair-dryers.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} ^id=9$
+    RewriteRule ^article\.html$ /news/ceramic-vs-titanium-plates.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} ^id=10$
+    RewriteRule ^article\.html$ /news/custom-packaging-design-personal-care-appliances.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} ^id=11$
+    RewriteRule ^article\.html$ /news/ce-certification-personal-care-products.html? [R=301,L]
+    RewriteCond %{QUERY_STRING} ^id=12$
+    RewriteRule ^article\.html$ /news/amazon-fba-personal-care-appliances.html? [R=301,L]
 </IfModule>
 
 # ============================================
