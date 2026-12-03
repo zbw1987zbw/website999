@@ -689,8 +689,8 @@ p { margin-bottom: 1rem; }
 }
 
 .team-avatar {
-  width: 90px;
-  height: 90px;
+  width: 110px;
+  height: 110px;
   background: var(--color-primary-light);
   border-radius: 50%;
   margin: 0 auto 15px;
@@ -2051,7 +2051,7 @@ p { margin-bottom: 1rem; }
 
 .category-icon {
   width: 100%;
-  aspect-ratio: 4/3;
+  aspect-ratio: 1/1;
   background: var(--color-gray-100);
   border-radius: var(--radius-md);
   display: block;
@@ -2059,10 +2059,11 @@ p { margin-bottom: 1rem; }
   overflow: hidden;
 }
 
-/* Category icon <img> is wrapped in <picture> — make <picture> fill the
-   4/3 box (WebP <picture> regression fix). */
+/* Category icon images fill the square box. The <picture> selectors are kept
+   for compatibility, but current markup uses a bare <img> (WebP-only). */
 .category-icon > picture,
-.category-icon > picture img {
+.category-icon > picture img,
+.category-icon > img {
   display: block;
   width: 100%;
   height: 100%;
@@ -2071,7 +2072,8 @@ p { margin-bottom: 1rem; }
   transition: transform 0.3s ease;
 }
 
-.category-card:hover .category-icon > picture img {
+.category-card:hover .category-icon > picture img,
+.category-card:hover .category-icon > img {
   transform: scale(1.05);
 }
 
