@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="https://ingboex.com/news.html">
+    <title>Article Moved - INGBOEX</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="css/style.css?v=7.6">
+    <script>
+    // Legacy article links -> standalone pages in news/
+    // Apache/LiteSpeed also sends a real 301 via .htaccess; this is the fallback
+    // for static hosting / Nginx / IIS where .htaccess is not read.
+    var legacyMap = {
+        "1": "news/titanium-plate-hair-straighteners-curlers.html",
+        "2": "news/bldc-hair-dryer-technology-guide.html",
+        "3": "news/hair-clipper-manufacturer-china.html",
+        "4": "news/personal-care-appliance-market-trends-2025.html",
+        "5": "news/oem-vs-odm-manufacturing.html",
+        "6": "news/electric-shaver-waterproof-ratings-ipx.html",
+        "7": "news/lithium-battery-safety-personal-care-appliances.html",
+        "8": "news/negative-ion-technology-hair-dryers.html",
+        "9": "news/ceramic-vs-titanium-plates.html",
+        "10": "news/custom-packaging-design-personal-care-appliances.html",
+        "11": "news/ce-certification-personal-care-products.html",
+        "12": "news/amazon-fba-personal-care-appliances.html"
+};
+    var id = new URLSearchParams(window.location.search).get('id');
+    var target = legacyMap[id] || 'news.html';
+    window.location.replace(target);
+    </script>
+</head>
+<body>
+    <main style="max-width:640px;margin:80px auto;padding:0 20px;font-family:Arial,sans-serif;line-height:1.7;color:#334155;">
+        <h1>This article has moved</h1>
+        <p>All INGBOEX articles now have their own page. You will be redirected automatically.</p>
+        <p><a href="news.html">Go to News &amp; Blog</a></p>
+    </main>
+</body>
+</html>
